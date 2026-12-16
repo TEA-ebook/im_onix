@@ -14,6 +14,12 @@ class TestImOnix < Minitest::Test
     assert_equal "04", discount.code
   end
 
+  def test_product_relation_codes
+    assert_equal "HasCompanionProduct", ONIX::ProductRelationCode.from_code("04").human
+    assert_equal "IsSignedVersionOf", ONIX::ProductRelationCode.from_code("37").human
+    assert_equal "IsLinkedProductOffer", ONIX::ProductRelationCode.from_code("48").human
+  end
+
   context "contributor with several NameIdentifiers" do
     setup do
       @message = ONIX::ONIXMessage.new
