@@ -89,10 +89,13 @@ module ONIX
           end
         end
 
-        product.descriptive_detail.parts.each do |prt|
-          prt.identifiers.each do |ident|
-            if @vault[ident.uniq_id]
-              prt.product=@vault[ident.uniq_id]
+        # DescriptiveDetail can be missing (in a deletion notification for example)
+        if product.descriptive_detail
+          product.descriptive_detail.parts.each do |prt|
+            prt.identifiers.each do |ident|
+              if @vault[ident.uniq_id]
+                prt.product=@vault[ident.uniq_id]
+              end
             end
           end
         end

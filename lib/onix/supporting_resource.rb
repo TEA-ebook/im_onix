@@ -178,10 +178,10 @@ module ONIX
       end
     end
 
-    # false when the last version has no (or an empty) ResourceLink: there is nothing to download
-    def link?
-      version = @versions.last
-      !version.nil? && !version.links.first.to_s.empty?
+    # Last <ResourceVersion> of the file that has a link (position in the XML, not the most recent date).
+    # nil when no version has a link.
+    def linked_version
+      @versions.select{|v| !v.links.first.to_s.empty?}.last
     end
 
     def parse(n)

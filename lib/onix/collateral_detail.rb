@@ -1,6 +1,12 @@
 module ONIX
   class TextContent < Subset
     attr_accessor :type, :text
+
+    def initialize
+      # TextType can be missing: an empty code matches no type
+      @type=TextType.new
+    end
+
     def parse(n)
       n.children.each do |t|
         case t

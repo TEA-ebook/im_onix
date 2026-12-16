@@ -75,6 +75,30 @@
         <ResourceLink>http://www.example.com/sample.epub</ResourceLink>
       </ResourceVersion>
     </SupportingResource>
+    <SupportingResource>
+      <ResourceContentType>01</ResourceContentType>
+      <ContentAudience>00</ContentAudience>
+      <ResourceMode>03</ResourceMode>
+      <ResourceVersion>
+        <ResourceForm>02</ResourceForm>
+        <ResourceLink>http://www.example.com/first-version-cover.jpg</ResourceLink>
+      </ResourceVersion>
+      <ResourceVersion>
+        <ResourceForm>02</ResourceForm>
+      </ResourceVersion>
+    </SupportingResource>
+    <SupportingResource>
+      <ResourceContentType>15</ResourceContentType>
+      <ContentAudience>00</ContentAudience>
+      <ResourceMode>04</ResourceMode>
+      <ResourceVersion>
+        <ResourceForm>02</ResourceForm>
+        <ResourceLink>http://www.example.com/first-version-sample.epub</ResourceLink>
+      </ResourceVersion>
+      <ResourceVersion>
+        <ResourceForm>02</ResourceForm>
+      </ResourceVersion>
+    </SupportingResource>
   </CollateralDetail>
 </Product>
 </ONIXMessage>
