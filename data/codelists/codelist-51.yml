@@ -4,6 +4,7 @@
   '01': Includes
   '02': IsPartOf
   '03': Replaces
+  '04': HasCompanionProduct
   '05': ReplacedBy
   '06': AlternativeFormat
   '07': HasAncillaryProduct
@@ -35,3 +36,15 @@
   '33': HasAlternativeIntendedForDifferentMarket
   '34': Cites
   '35': IsCitedBy
+  '37': IsSignedVersionOf
+  '38': HasSignedVersion
+  '39': HasRelatedStudentMaterial
+  '40': HasRelatedTeacherMaterial
+  '41': SomeContentSharedWith
+  '42': IsLaterEditionOfFirstEdition
+  '43': AdaptedFrom
+  '44': AdaptedAs
+  '45': HasLinkedProductOffer
+  '46': MayBeSubstitutedBy
+  '47': MayBeSubstitutedFor
+  '48': IsLinkedProductOffer
