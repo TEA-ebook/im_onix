@@ -178,6 +178,12 @@ module ONIX
       end
     end
 
+    # false when the last version has no (or an empty) ResourceLink: there is nothing to download
+    def link?
+      version = @versions.last
+      !version.nil? && !version.links.first.to_s.empty?
+    end
+
     def parse(n)
       n.children.each do |t|
         case t

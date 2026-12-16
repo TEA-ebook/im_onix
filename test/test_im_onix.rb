@@ -607,6 +607,22 @@ class TestImOnix < Minitest::Test
     end
   end
 
+  context "book with supporting resources without link" do
+    setup do
+      @message = ONIX::ONIXMessage.new
+      @message.parse("test/fixtures/supporting_resources_without_link.xml")
+      @product=@message.products.last
+    end
+
+    should "only have the illustration with a link" do
+      assert_equal ['http://www.example.com/cover.jpg'], @product.illustrations.map { |i| i[:url] }
+    end
+
+    should "only have the excerpt with a link" do
+      assert_equal ['http://www.example.com/sample.epub'], @product.excerpts.map { |e| e[:url] }
+    end
+  end
+
   context "epub with one epub sample" do
     setup do
       @message = ONIX::ONIXMessage.new
