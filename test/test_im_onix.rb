@@ -607,6 +607,97 @@ class TestImOnix < Minitest::Test
     end
   end
 
+  context "book with supporting resources without link" do
+    setup do
+      @message = ONIX::ONIXMessage.new
+      @message.parse("test/fixtures/supporting_resources_without_link.xml")
+      @product=@message.products.last
+    end
+
+    should "only have the illustrations with a link, even if it is not in the last version" do
+      assert_equal ['http://www.example.com/cover.jpg', 'http://www.example.com/first-version-cover.jpg'], @product.illustrations.map { |i| i[:url] }
+    end
+
+    should "only have the excerpts with a link, even if it is not in the last version" do
+      assert_equal ['http://www.example.com/sample.epub', 'http://www.example.com/first-version-sample.epub'], @product.excerpts.map { |e| e[:url] }
+    end
+  end
+
+  context "book with a subject without scheme identifier" do
+    setup do
+      @message = ONIX::ONIXMessage.new
+      @message.parse("test/fixtures/subject_without_scheme_identifier.xml")
+      @product=@message.products.last
+    end
+
+    should "have a subject with an empty scheme identifier" do
+      subject = @product.subjects.first
+      assert_equal 'FIC000000', subject.code
+      assert_nil subject.scheme_identifier.code
+      assert_nil subject.scheme_identifier.human
+    end
+
+    should "ignore this subject in the categories and keywords" do
+      assert_equal ['FIC027020'], @product.bisac_categories.map { |c| c.code }
+      assert_equal ['3442'], @product.clil_categories.map { |c| c.code }
+      assert_equal ['ABC'], @product.proprietary_categories.map { |c| c.code }
+      assert_equal ['romance', 'italy'], @product.keywords
+    end
+  end
+
+  context "message with a product without descriptive detail" do
+    setup do
+      @message = ONIX::ONIXMessage.new
+      @message.parse("test/fixtures/product_without_descriptive_detail.xml")
+    end
+
+    should "parse all the products" do
+      assert_equal ['product-without-descriptive-detail', 'bundle', 'part'], @message.products.map { |p| p.record_reference }
+      assert_nil @message.products.first.descriptive_detail
+      assert @message.products.first.delete?
+    end
+
+    should "still link the parts of the other products" do
+      assert_equal 'part', @message.products[1].parts.first.product.record_reference
+    end
+  end
+
+  context "book without product composition and with a text content without type" do
+    setup do
+      @message = ONIX::ONIXMessage.new
+      @message.parse("test/fixtures/missing_composition_and_text_type.xml")
+      @product=@message.products.last
+    end
+
+    should "not be a bundle" do
+      assert_equal false, @product.bundle?
+      assert_nil @product.descriptive_detail.composition.code
+    end
+
+    should "ignore the text content without type in the description" do
+      assert_equal 'The description', @product.description
+    end
+  end
+
+  context "book without notification type and supplier" do
+    setup do
+      @message = ONIX::ONIXMessage.new
+      @message.parse("test/fixtures/missing_notification_type_and_supplier.xml")
+      @product=@message.products.last
+    end
+
+    should "not be a deletion" do
+      assert_equal false, @product.delete?
+    end
+
+    should "have supplies without supplier" do
+      supplies = @product.supplies(true)
+      assert_equal [['CHF', 750], ['EUR', 299]], supplies.map { |s| [s[:currency], s[:prices].first[:amount]] }
+      assert_equal [[], []], supplies.map { |s| s[:suppliers] }
+      assert supplies.all? { |s| s[:available] }
+    end
+  end
+
   context "epub with one epub sample" do
     setup do
       @message = ONIX::ONIXMessage.new

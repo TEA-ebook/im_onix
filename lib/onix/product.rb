@@ -499,15 +499,16 @@ module ONIX
     def illustrations
       return [] unless @collateral_detail && @collateral_detail.supporting_resources
 
-      @collateral_detail.supporting_resources.select {|sr| sr.mode.human=='Image'}.map do |image_resource|
+      @collateral_detail.supporting_resources.select {|sr| sr.mode.human=='Image' && sr.linked_version}.map do |image_resource|
+        version = image_resource.linked_version
         {
-          :url => image_resource.versions.last.links.first.strip,
+          :url => version.links.first.strip,
           :type => image_resource.type.human,
-          :width => image_resource.versions.last.image_width,
-          :height => image_resource.versions.last.image_height,
+          :width => version.image_width,
+          :height => version.image_height,
           :caption => image_resource.caption,
-          :format_code => image_resource.versions.last.file_format,
-          :updated_at => image_resource.versions.last.last_updated_utc
+          :format_code => version.file_format,
+          :updated_at => version.last_updated_utc
         }
       end
     end
@@ -516,13 +517,14 @@ module ONIX
     def excerpts
       return [] unless @collateral_detail && @collateral_detail.supporting_resources
 
-      @collateral_detail.supporting_resources.select {|sr| (sr.mode.human=='Text' || sr.mode.human='Multimode') && sr.type.human=='SampleContent'}.map do |resource|
+      @collateral_detail.supporting_resources.select {|sr| (sr.mode.human=='Text' || sr.mode.human='Multimode') && sr.type.human=='SampleContent' && sr.linked_version}.map do |resource|
+        version = resource.linked_version
         {
-          :url => resource.versions.last.links.first.strip,
-          :form => resource.versions.last.form.human,
-          :md5 => resource.versions.last.md5_hash,
-          :format_code => resource.versions.last.file_format,
-          :updated_at => resource.versions.last.last_updated_utc
+          :url => version.links.first.strip,
+          :form => version.form.human,
+          :md5 => version.md5_hash,
+          :format_code => version.file_format,
+          :updated_at => version.last_updated_utc
         }
       end
     end
@@ -635,7 +637,8 @@ module ONIX
         grouped_supplies[pr_key] << supply
       end
 
-      nb_suppliers = supplies.map{|s| s[:suppliers][0].name}.uniq.length
+      # Supplier can be missing
+      nb_suppliers = supplies.map{|s| s[:suppliers].first}.map{|supplier| supplier.name if supplier}.uniq.length
       # render prices sequentially with dates
       grouped_supplies.each do |ksup, supply|
         if supply.length > 1
@@ -818,7 +821,8 @@ module ONIX
     # :category: High level
     # is a deletion notification ?
     def delete?
-      self.notification_type.human=="Delete"
+      # NotificationType can be missing: only an explicit deletion is a deletion
+      !self.notification_type.nil? && self.notification_type.human=="Delete"
     end
 
     # :category: High level

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage xmlns="http://www.editeur.org/onix/3.0/reference" release="3.0">
+<Product>
+  <RecordReference>subject-without-scheme-identifier</RecordReference>
+  <NotificationType>03</NotificationType>
+  <ProductIdentifier>
+    <ProductIDType>03</ProductIDType>
+    <IDValue>9780000000000</IDValue>
+  </ProductIdentifier>
+  <DescriptiveDetail>
+    <ProductComposition>00</ProductComposition>
+    <ProductForm>ED</ProductForm>
+    <ProductFormDetail>E101</ProductFormDetail>
+    <Subject>
+      <SubjectCode>FIC000000</SubjectCode>
+    </Subject>
+    <Subject>
+      <SubjectSchemeIdentifier>10</SubjectSchemeIdentifier>
+      <SubjectCode>FIC027020</SubjectCode>
+    </Subject>
+    <Subject>
+      <SubjectSchemeIdentifier>29</SubjectSchemeIdentifier>
+      <SubjectCode>3442</SubjectCode>
+    </Subject>
+    <Subject>
+      <SubjectSchemeIdentifier>24</SubjectSchemeIdentifier>
+      <SubjectSchemeName>Internal</SubjectSchemeName>
+      <SubjectCode>ABC</SubjectCode>
+    </Subject>
+    <Subject>
+      <SubjectSchemeIdentifier>20</SubjectSchemeIdentifier>
+      <SubjectHeadingText>romance; italy</SubjectHeadingText>
+    </Subject>
+  </DescriptiveDetail>
+</Product>
+</ONIXMessage>

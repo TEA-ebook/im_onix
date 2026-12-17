@@ -361,6 +361,8 @@ module ONIX
                   :audience_range
 
     def initialize
+      # ProductComposition can be missing: an empty code matches no composition
+      @composition=ProductComposition.new
       @title_details=[]
       @text_contents=[]
       @parts=[]
