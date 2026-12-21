@@ -1167,4 +1167,48 @@ class TestImOnix < Minitest::Test
     end
   end
 
+  context "with product contacts" do
+    setup do
+      message = ONIX::ONIXMessage.new
+      message.parse('test/fixtures/product_contact.xml')
+
+      @contacts = message.products.last.publishing_detail.product_contacts
+    end
+
+    should "read every product contact" do
+      assert_equal 2, @contacts.size
+    end
+
+    should "read the accessibility request contact" do
+      contact = @contacts.first
+      assert_equal "AccessibilityRequestContact", contact.role.human
+      assert_equal "Libri GmbH", contact.name
+      assert_equal "Accessibility team", contact.contact_name
+      assert_equal "+49 40 123456", contact.telephone_number
+      assert_equal "accessibility@example.com", contact.email_address
+      assert_equal "06", contact.identifiers.first.type.code
+      assert_equal "4026635100003", contact.identifiers.first.value
+    end
+
+    should "read the promotional contact" do
+      contact = @contacts.last
+      assert_equal "PromotionalContact", contact.role.human
+      assert_equal "promo@example.com", contact.email_address
+      assert_nil contact.telephone_number
+    end
+  end
+
+  context "without product contact" do
+    setup do
+      message = ONIX::ONIXMessage.new
+      message.parse('test/fixtures/embargo-date.xml')
+
+      @product = message.products.last
+    end
+
+    should "have no product contact" do
+      assert_equal [], @product.publishing_detail.product_contacts
+    end
+  end
+
 end
