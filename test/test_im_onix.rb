@@ -1211,4 +1211,28 @@ class TestImOnix < Minitest::Test
     end
   end
 
+
+  context "with a sales restriction in sales rights" do
+    should "read the type, the outlets and the note with long tags" do
+      xml = Nokogiri::XML('<SalesRights><SalesRightsType>01</SalesRightsType><SalesRestriction>' \
+        '<SalesRestrictionType>00</SalesRestrictionType>' \
+        '<SalesOutlet><SalesOutletIdentifier><SalesOutletIDType>03</SalesOutletIDType><IDValue>TOL</IDValue></SalesOutletIdentifier></SalesOutlet>' \
+        '<SalesRestrictionNote>TRANSLATION=PROHIBITED</SalesRestrictionNote></SalesRestriction></SalesRights>')
+      restriction = ONIX::SalesRights.from_xml(xml.root).sales_restrictions.first
+
+      assert_equal "00", restriction.type.code
+      assert_equal "TOL", restriction.sales_outlets.first.identifier.value
+      assert_equal "TRANSLATION=PROHIBITED", restriction.note
+    end
+
+    should "read the type and the note with short tags" do
+      xml = Nokogiri::XML('<salesrights><b089>01</b089><salesrestriction>' \
+        '<b381>00</b381><x453>TRANSLATION=PROHIBITED</x453></salesrestriction></salesrights>')
+      restriction = ONIX::SalesRights.from_xml(xml.root).sales_restrictions.first
+
+      assert_equal "00", restriction.type.code
+      assert_equal "TRANSLATION=PROHIBITED", restriction.note
+    end
+  end
+
 end
