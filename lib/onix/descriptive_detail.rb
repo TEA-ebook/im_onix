@@ -354,6 +354,7 @@ module ONIX
                   :composition,
                   :form, :form_details, :form_features, :form_description, :primary_content_type, :content_types, :parts,
                   :edition_number,
+                  :edition_statement,
                   :edition_types,
                   :contributors,
                   :subjects,
@@ -553,6 +554,8 @@ module ONIX
             @extents << Extent.from_xml(t)
           when tag_match("EditionNumber")
             @edition_number=t.text.to_i
+          when tag_match("EditionStatement")
+            @edition_statement=t.text.strip
           when tag_match("EditionType")
             @edition_types << t.text
           when tag_match("Language")

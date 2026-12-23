@@ -118,6 +118,12 @@ module ONIX
     end
 
     # :category: High level
+    # product edition statement
+    def edition_statement
+      @descriptive_detail.edition_statement
+    end
+
+    # :category: High level
     # product edition type
     def edition_types
       @descriptive_detail.edition_types

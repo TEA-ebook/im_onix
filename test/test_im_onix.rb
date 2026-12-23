@@ -1268,4 +1268,30 @@ class TestImOnix < Minitest::Test
     end
   end
 
+
+  context "with an edition" do
+    should "read the edition number and statement with long tags" do
+      xml = Nokogiri::XML('<DescriptiveDetail><ProductForm>ED</ProductForm><EditionType>REV</EditionType>' \
+        '<EditionNumber>3</EditionNumber><EditionStatement> 3., überarbeitete Auflage </EditionStatement></DescriptiveDetail>')
+      detail = ONIX::DescriptiveDetail.from_xml(xml.root)
+
+      assert_equal 3, detail.edition_number
+      assert_equal "3., überarbeitete Auflage", detail.edition_statement
+    end
+
+    should "read the edition number and statement with short tags" do
+      xml = Nokogiri::XML('<descriptivedetail><b012>ED</b012><b057>2</b057><b058>2nd edition</b058></descriptivedetail>')
+      detail = ONIX::DescriptiveDetail.from_xml(xml.root)
+
+      assert_equal 2, detail.edition_number
+      assert_equal "2nd edition", detail.edition_statement
+    end
+
+    should "have no edition statement when absent" do
+      xml = Nokogiri::XML('<DescriptiveDetail><ProductForm>ED</ProductForm></DescriptiveDetail>')
+
+      assert_nil ONIX::DescriptiveDetail.from_xml(xml.root).edition_statement
+    end
+  end
+
 end
