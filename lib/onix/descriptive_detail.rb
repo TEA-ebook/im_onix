@@ -108,7 +108,7 @@ module ONIX
 
   # product part use full Product to provide file protection and file size
   class ProductPart < Subset
-    attr_accessor :identifiers, :form, :form_details, :form_description, :content_types
+    attr_accessor :identifiers, :form, :form_details, :form_description, :primary_content_type, :content_types
     # full Product if referenced in ONIXMessage
     attr_accessor :product
     # this ProductPart is part of Product
@@ -171,6 +171,8 @@ module ONIX
             @form_description=t.text
           when tag_match("ProductFormDetail")
             @form_details << ProductFormDetail.from_code(t.text)
+          when tag_match("PrimaryContentType")
+            @primary_content_type = ProductContentType.from_code(t.text)
           when tag_match("ProductContentType")
             @content_types << ProductContentType.from_code(t.text)
         end
@@ -350,7 +352,7 @@ module ONIX
     attr_accessor :title_details, :collection,
                   :languages,
                   :composition,
-                  :form, :form_details, :form_features, :form_description, :content_types, :parts,
+                  :form, :form_details, :form_features, :form_description, :primary_content_type, :content_types, :parts,
                   :edition_number,
                   :edition_types,
                   :contributors,
@@ -565,6 +567,8 @@ module ONIX
             @form_description=t.text
           when tag_match("ProductFormDetail")
             @form_details << ProductFormDetail.from_code(t.text)
+          when tag_match("PrimaryContentType")
+            @primary_content_type = ProductContentType.from_code(t.text)
           when tag_match("ProductContentType")
             @content_types << ProductContentType.from_code(t.text)
           when tag_match("EpubTechnicalProtection")

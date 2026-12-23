@@ -1235,4 +1235,37 @@ class TestImOnix < Minitest::Test
     end
   end
 
+
+  context "with a primary content type" do
+    should "read it next to the other content types with long tags" do
+      xml = Nokogiri::XML('<DescriptiveDetail><ProductComposition>00</ProductComposition><ProductForm>ED</ProductForm>' \
+        '<PrimaryContentType>10</PrimaryContentType><ProductContentType>07</ProductContentType></DescriptiveDetail>')
+      detail = ONIX::DescriptiveDetail.from_xml(xml.root)
+
+      assert_equal "10", detail.primary_content_type.code
+      assert_equal ["07"], detail.content_types.map(&:code)
+    end
+
+    should "read it with short tags" do
+      xml = Nokogiri::XML('<descriptivedetail><x314>00</x314><b012>ED</b012><x416>10</x416></descriptivedetail>')
+      detail = ONIX::DescriptiveDetail.from_xml(xml.root)
+
+      assert_equal "10", detail.primary_content_type.code
+      assert_equal [], detail.content_types
+    end
+
+    should "read it in a product part" do
+      xml = Nokogiri::XML('<ProductPart><ProductForm>ED</ProductForm><PrimaryContentType>01</PrimaryContentType></ProductPart>')
+      part = ONIX::ProductPart.from_xml(xml.root)
+
+      assert_equal "01", part.primary_content_type.code
+    end
+
+    should "be nil when absent" do
+      xml = Nokogiri::XML('<DescriptiveDetail><ProductForm>ED</ProductForm></DescriptiveDetail>')
+
+      assert_nil ONIX::DescriptiveDetail.from_xml(xml.root).primary_content_type
+    end
+  end
+
 end
