@@ -132,6 +132,20 @@ module ONIX
     end
   end
 
+  class ProductContactIDType < CodeFromYaml
+    private
+    def self.code_ident
+      44
+    end
+  end
+
+  class ProductContactRole < CodeFromYaml
+    private
+    def self.code_ident
+      198
+    end
+  end
+
   class PublishingRole < CodeFromYaml
     private
     def self.code_ident

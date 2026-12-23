@@ -63,20 +63,6 @@ module ONIX
     end
   end
 
-  class SalesRestriction < Subset
-    attr_accessor :type
-
-    def parse(n)
-      n.children.each do |t|
-        case t.name
-          when "SalesRestrictionType"
-            @type = SalesRestrictionType.from_code(t.text)
-        end
-      end
-    end
-
-  end
-
   class PublishingDate < Subset
     attr_accessor :role, :date
 
@@ -116,11 +102,40 @@ module ONIX
     end
   end
 
+  # ONIX 3.1: contact for questions about the product, e.g. accessibility requests (role 01)
+  class ProductContact < Subset
+    attr_accessor :role, :identifiers, :name, :contact_name, :telephone_number, :email_address
+
+    def initialize
+      @identifiers = []
+    end
+
+    def parse(n)
+      n.children.each do |t|
+        case t
+          when tag_match("ProductContactRole")
+            @role = ProductContactRole.from_code(t.text)
+          when tag_match("ProductContactIdentifier")
+            @identifiers << Identifier.parse_identifier(t, "ProductContact")
+          when tag_match("ProductContactName")
+            @name = t.text.strip
+          when tag_match("ContactName")
+            @contact_name = t.text.strip
+          when tag_match("TelephoneNumber")
+            @telephone_number = t.text.strip
+          when tag_match("EmailAddress")
+            @email_address = t.text.strip
+        end
+      end
+    end
+  end
+
   class PublishingDetail < Subset
     attr_accessor :status, :publishers, :imprints,
                   :sales_rights,
                   :publishing_dates,
                   :sales_restrictions,
+                  :product_contacts,
                   :city,
                   :country
 
@@ -129,6 +144,7 @@ module ONIX
       @publishing_dates=[]
       @publishers=[]
       @sales_restrictions=[]
+      @product_contacts=[]
     end
 
     def publisher
@@ -195,6 +211,8 @@ module ONIX
             @sales_restrictions << SalesRestriction.from_xml(t)
           when tag_match("Publisher")
             @publishers << Publisher.from_xml(t)
+          when tag_match("ProductContact")
+            @product_contacts << ProductContact.from_xml(t)
           when tag_match("CityOfPublication")
             @city = t.text
           when tag_match("CountryOfPublication")

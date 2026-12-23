@@ -1167,4 +1167,72 @@ class TestImOnix < Minitest::Test
     end
   end
 
+  context "with product contacts" do
+    setup do
+      message = ONIX::ONIXMessage.new
+      message.parse('test/fixtures/product_contact.xml')
+
+      @contacts = message.products.last.publishing_detail.product_contacts
+    end
+
+    should "read every product contact" do
+      assert_equal 2, @contacts.size
+    end
+
+    should "read the accessibility request contact" do
+      contact = @contacts.first
+      assert_equal "AccessibilityRequestContact", contact.role.human
+      assert_equal "Libri GmbH", contact.name
+      assert_equal "Accessibility team", contact.contact_name
+      assert_equal "+49 40 123456", contact.telephone_number
+      assert_equal "accessibility@example.com", contact.email_address
+      assert_equal "06", contact.identifiers.first.type.code
+      assert_equal "4026635100003", contact.identifiers.first.value
+    end
+
+    should "read the promotional contact" do
+      contact = @contacts.last
+      assert_equal "PromotionalContact", contact.role.human
+      assert_equal "promo@example.com", contact.email_address
+      assert_nil contact.telephone_number
+    end
+  end
+
+  context "without product contact" do
+    setup do
+      message = ONIX::ONIXMessage.new
+      message.parse('test/fixtures/embargo-date.xml')
+
+      @product = message.products.last
+    end
+
+    should "have no product contact" do
+      assert_equal [], @product.publishing_detail.product_contacts
+    end
+  end
+
+
+  context "with a sales restriction in sales rights" do
+    should "read the type, the outlets and the note with long tags" do
+      xml = Nokogiri::XML('<SalesRights><SalesRightsType>01</SalesRightsType><SalesRestriction>' \
+        '<SalesRestrictionType>00</SalesRestrictionType>' \
+        '<SalesOutlet><SalesOutletIdentifier><SalesOutletIDType>03</SalesOutletIDType><IDValue>TOL</IDValue></SalesOutletIdentifier></SalesOutlet>' \
+        '<SalesRestrictionNote>TRANSLATION=PROHIBITED</SalesRestrictionNote></SalesRestriction></SalesRights>')
+      restriction = ONIX::SalesRights.from_xml(xml.root).sales_restrictions.first
+
+      assert_equal "00", restriction.type.code
+      assert_equal "TOL", restriction.sales_outlets.first.identifier.value
+      assert_equal "TRANSLATION=PROHIBITED", restriction.note
+    end
+
+    should "read the type and the note with short tags" do
+      xml = Nokogiri::XML('<salesrights><b089>01</b089><salesrestriction>' \
+        '<b381>00</b381><x453>TRANSLATION=PROHIBITED</x453></salesrestriction></salesrights>')
+      restriction = ONIX::SalesRights.from_xml(xml.root).sales_restrictions.first
+
+      assert_equal "00", restriction.type.code
+      assert_equal "TRANSLATION=PROHIBITED", restriction.note
+    end
+  end
+
 end
