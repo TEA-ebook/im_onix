@@ -2,6 +2,10 @@ module ONIX
   class Subject < Subset
     attr_accessor :code, :heading_text, :scheme_identifier, :scheme_name, :scheme_version, :main
 
+    def initialize
+      # SubjectSchemeIdentifier can be missing: an empty code matches no scheme
+      @scheme_identifier=SubjectSchemeIdentifier.new
+    end
 
     def parse(n)
       @main=false

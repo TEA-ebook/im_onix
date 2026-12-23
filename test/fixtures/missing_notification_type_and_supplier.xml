@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ONIXMessage xmlns="http://www.editeur.org/onix/3.0/reference" release="3.0">
+<Product>
+  <RecordReference>missing-notification-type-and-supplier</RecordReference>
+  <ProductIdentifier>
+    <ProductIDType>03</ProductIDType>
+    <IDValue>9780000000000</IDValue>
+  </ProductIdentifier>
+  <DescriptiveDetail>
+    <ProductComposition>00</ProductComposition>
+    <ProductForm>ED</ProductForm>
+    <ProductFormDetail>E101</ProductFormDetail>
+  </DescriptiveDetail>
+  <ProductSupply>
+    <SupplyDetail>
+      <ProductAvailability>20</ProductAvailability>
+      <Price>
+        <PriceType>42</PriceType>
+        <PriceAmount>7.50</PriceAmount>
+        <CurrencyCode>CHF</CurrencyCode>
+        <Territory>
+          <CountriesIncluded>CH</CountriesIncluded>
+        </Territory>
+      </Price>
+      <Price>
+        <PriceType>42</PriceType>
+        <PriceAmount>2.99</PriceAmount>
+        <CurrencyCode>EUR</CurrencyCode>
+        <Territory>
+          <CountriesIncluded>FR</CountriesIncluded>
+        </Territory>
+      </Price>
+    </SupplyDetail>
+  </ProductSupply>
+</Product>
+</ONIXMessage>
